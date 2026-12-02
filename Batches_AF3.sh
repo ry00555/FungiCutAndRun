@@ -7,19 +7,19 @@
 #SBATCH --output=chain.%j.out
 #SBATCH --error=chain.%j.err
 
-TOTAL=384
+TOTAL=88
 BATCH_SIZE=10
-MAX_RUNNING=2
-SCRIPT="EAF3_AF3_Pool.sh"
+MAX_RUNNING=5
+SCRIPT="AlphaFold3.sh"
 
-START=${194:-1}
+START=${1:-1}
 END=$((START + BATCH_SIZE - 1))
 
 if [ $END -gt $TOTAL ]; then
     END=$TOTAL
 fi
 
-echo "Submitting EAF3 AF3 array ${START}-${END}%${MAX_RUNNING}"
+echo "Submitting AF3 array ${START}-${END}%${MAX_RUNNING}"
 
 JOBID=$(sbatch --parsable --array=${START}-${END}%${MAX_RUNNING} $SCRIPT)
 
