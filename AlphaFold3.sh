@@ -15,8 +15,8 @@
 
 cd $SLURM_SUBMIT_DIR
 # Directories
-INPUT_DIR="/scratch/ry00555/AlphaFold/input/AF3"
-OUTPUT_DIR="/scratch/ry00555/AlphaFold/output/AF3"
+INPUT_DIR="/scratch/ry00555/AlphaFold/input/AF3/SET"
+OUTPUT_DIR="/scratch/ry00555/AlphaFold/output/AF3/SET"
 MODEL_DIR="/home/ry00555/Research/AlphaFold3ModelParameters"        # where your AlphaFold3 parameters live
 PUBLIC_DB="/db/AlphaFold3/20241114"                # Sapelo2 path for public database
 
@@ -28,7 +28,7 @@ singularity exec \
      --bind ${PUBLIC_DB}:/root/public_databases \
      /apps/singularity-images/alphafold-3.0.0.sif \
      python /app/alphafold/run_alphafold.py \
-     --json_path=/root/af_input/MACROD1.json \
+     --json_path=/root/af_input/*.json \
      --model_dir=/root/models \
      --db_dir=/root/public_databases \
      --output_dir=/root/af_output
