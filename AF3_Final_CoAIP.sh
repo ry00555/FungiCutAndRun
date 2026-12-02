@@ -37,8 +37,9 @@ INF_THROTTLE=8
 INF_BATCH=4
 MSA_SCRIPT="CoAIP_AF3_MSA_Pool.sh"
 INF_SCRIPT="CoAIP_AF3_INF_Pool.sh"
-INPUT_DIR="/scratch/ry00555/AlphaFold/input/AF3/EPR1_AF3_PooledJSONs"
-OUTPUT_DIR="/scratch/ry00555/AlphaFold/output/AF3/EPR1_CoAIP"
+BASE_DIR="/scratch/ry00555/AlphaFold/CoAIP"
+INPUT_DIR="${BASE_DIR}/${BAIT}/${BAIT}_AF3_PooledJSONs"
+OUTPUT_DIR="${BASE_DIR}/${BAIT}/${BAIT}_PooledPPI_output"
 
 MODE=${1:-start}
 
