@@ -14,26 +14,24 @@
 
 
 cd $SLURM_SUBMIT_DIR
-# Directories
+
 INPUT_DIR="/scratch/ry00555/AlphaFold/input/AF3/SET"
 OUTPUT_DIR="/scratch/ry00555/AlphaFold/output/AF3/SET"
-MODEL_DIR="/home/ry00555/Research/AlphaFold3ModelParameters"        # where your AlphaFold3 parameters live
-PUBLIC_DB="/db/AlphaFold3/20241114"                # Sapelo2 path for public database
+MODEL_DIR="/home/ry00555/Research/AlphaFold3ModelParameters"
+PUBLIC_DB="/db/AlphaFold3/20241114"
 
-mapfile -t FILES < <(ls $INPUT_DIR/*.json | sort)
-file="${FILES[$1]}"
-
+file=$1
 echo "Running: $(basename $file)"
 
 singularity exec \
-     --nv \
-     --bind ${INPUT_DIR}:/root/af_input \
-     --bind ${OUTPUT_DIR}:/root/af_output \
-     --bind ${MODEL_DIR}:/root/models \
-     --bind ${PUBLIC_DB}:/root/public_databases \
-     /apps/singularity-images/alphafold-3.0.0.sif \
-     python /app/alphafold/run_alphafold.py \
-     --json_path=/root/af_input/$(basename $file) \
-     --model_dir=/root/models \
-     --db_dir=/root/public_databases \
-     --output_dir=/root/af_output
+    --nv \
+    --bind ${INPUT_DIR}:/root/af_input \
+    --bind ${OUTPUT_DIR}:/root/af_output \
+    --bind ${MODEL_DIR}:/root/models \
+    --bind ${PUBLIC_DB}:/root/public_databases \
+    /apps/singularity-images/alphafold-3.0.0.sif \
+    python /app/alphafold/run_alphafold.py \
+    --json_path=/root/af_input/$(basename $file) \
+    --model_dir=/root/models \
+    --db_dir=/root/public_databases \
+    --output_dir=/root/af_output
