@@ -12,13 +12,15 @@
 #SBATCH --mail-type=ALL
 #SBATCH --mail-user=ry00555@uga.edu
 
-
 cd $SLURM_SUBMIT_DIR
 
 INPUT_DIR="/scratch/ry00555/AlphaFold/input/AF3/SET"
+DONE_DIR="/scratch/ry00555/AlphaFold/input/AF3/SET/done"
 OUTPUT_DIR="/scratch/ry00555/AlphaFold/output/AF3/SET"
 MODEL_DIR="/home/ry00555/Research/AlphaFold3ModelParameters"
 PUBLIC_DB="/db/AlphaFold3/20241114"
+
+mkdir -p $DONE_DIR logs
 
 file=$1
 echo "Running: $(basename $file)"
@@ -35,3 +37,15 @@ singularity exec \
     --model_dir=/root/models \
     --db_dir=/root/public_databases \
     --output_dir=/root/af_output
+
+# Move completed JSON to done/
+mv $file $DONE_DIR/
+
+# Submit next available JSON if any remain
+next=$(ls $INPUT_DIR/*.json 2>/dev/null | head -1)
+if [ -n "$next" ]; then
+    echo "Submitting next job: $(basename $next)"
+    sbatch AlphaFold3.sh $next
+else
+    echo "All predictions complete."
+fi
