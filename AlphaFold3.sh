@@ -39,7 +39,12 @@ singularity exec \
     --output_dir=/root/af_output
 
 # Move completed JSON to done/
-mv $file $DONE_DIR/
+if [ $? -eq 0 ]; then
+    mv $file $DONE_DIR/
+    echo "SUCCESS: $(basename $file) moved to done/"
+else
+    echo "FAILED: $(basename $file) stays in input/ for retry"
+fi
 
 # Submit next available JSON if any remain
 next=$(ls $INPUT_DIR/*.json 2>/dev/null | head -1)
