@@ -6,7 +6,7 @@
 #SBATCH --gres=gpu:1				#If you don’t care whether your job uses an A100 node or an H100 node (and there isn’t much difference in run time)…
 #SBATCH --constraint=Milan|SapphireRapids	#…this is the easiest way to specify either one without accidentally using a P100 or L4, which lack sufficient device memory
 #SBATCH --mem=60gb
-#SBATCH --time=4:00:00
+#SBATCH --time=3:00:00
 #SBATCH --output=../SET.%j.out
 #SBATCH --error=../SET.%j.err
 #SBATCH --mail-type=FAILED

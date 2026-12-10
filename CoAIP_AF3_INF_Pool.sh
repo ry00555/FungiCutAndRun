@@ -6,7 +6,7 @@
 #SBATCH --gres=gpu:A100:1
 #SBATCH --constraint=Milan|SapphireRapids
 #SBATCH --mem=60gb
-#SBATCH --time=4:00:00
+#SBATCH --time=3:00:00
 #SBATCH --output=/scratch/ry00555/AlphaFold/logs/EPR1_ctrl.%j.out
 #SBATCH --error=/scratch/ry00555/AlphaFold/logs/EPR1_ctrl.%j.err
 #SBATCH --mail-type=FAIL

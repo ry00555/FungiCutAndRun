@@ -4,7 +4,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=70gb
-#SBATCH --time=8:00:00
+#SBATCH --time=4:00:00
 #SBATCH --output=/scratch/ry00555/AlphaFold/logs/EPR1_ctrl.%j.out
 #SBATCH --error=/scratch/ry00555/AlphaFold/logs/EPR1_ctrl.%j.err
 #SBATCH --mail-type=FAIL
