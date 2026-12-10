@@ -9,7 +9,7 @@
 #SBATCH --time=4:00:00
 #SBATCH --output=../SET.%j.out
 #SBATCH --error=../SET.%j.err
-#SBATCH --mail-type=ALL
+#SBATCH --mail-type=FAILED
 #SBATCH --mail-user=ry00555@uga.edu
 
 cd $SLURM_SUBMIT_DIR
